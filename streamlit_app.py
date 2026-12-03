@@ -1,30 +1,10 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Addition Calculator</title>
-</head>
-<body>
+import streamlit as st
 
-    <h2>Addition Calculator</h2>
+st.title("Addition Calculator")
 
-    <input type="number" id="a" placeholder="First Number">
-    +
-    <input type="number" id="b" placeholder="Second Number">
+a = st.number_input("First Number")
+b = st.number_input("Second Number")
 
-    <button onclick="add()">Add</button>
-
-    <h3 id="result">Result: </h3>
-
-    <script>
-        function add() {
-            let a = Number(document.getElementById("a").value);
-            let b = Number(document.getElementById("b").value);
-
-            document.getElementById("result").innerHTML =
-                "Result: " + (a + b);
-        }
-    </script>
-
-</body>
-</html>
+if st.button("Add"):
+    st.success(f"Result: {a + b}")
